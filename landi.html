@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>王若涵 · 深圳兰迪律师事务所 项目详情</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #f5f5f3;
+      color: #1a1a1a;
+      font-family: 'Noto Serif SC', serif;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 40px 80px;
+    }
+
+    /* ── 返回链接 ── */
+    .back-link {
+      display: inline-block;
+      font-size: 12px;
+      color: #888;
+      text-decoration: none;
+      letter-spacing: 1px;
+      font-family: 'Inter', sans-serif;
+      margin-bottom: 48px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: #1a1a1a; }
+
+    /* ── 页面标题区 ── */
+    .page-header {
+      border-bottom: 1px solid #d0d0d0;
+      padding-bottom: 36px;
+      margin-bottom: 48px;
+    }
+
+    .company-label {
+      font-size: 11px;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 12px;
+    }
+
+    .project-title {
+      font-size: 26px;
+      font-weight: 600;
+      color: #111;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 24px;
+      font-size: 13px;
+      color: #666;
+      font-family: 'Inter', sans-serif;
+    }
+    .meta-row span::before { content: '·'; margin-right: 6px; color: #bbb; }
+
+    /* ── 板块通用 ── */
+    section { margin-bottom: 52px; }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 28px;
+      border-left: 2px solid #999;
+      padding-left: 10px;
+    }
+
+    /* ── 项目背景 ── */
+    .background-text {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.9;
+      padding: 20px 24px;
+      border-left: 3px solid #e0e0e0;
+      background-color: #fafaf8;
+    }
+
+    /* ══════════════════════════════════════════════
+       贡献列表（带圆圈序号）
+    ══════════════════════════════════════════════ */
+    .contribution {
+      padding-bottom: 28px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid #ebebeb;
+    }
+    .contribution:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .contribution-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    /* 序号圆圈 */
+    .contrib-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border: 1px solid #bbb;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-family: 'Inter', sans-serif;
+      color: #888;
+      position: relative;
+      top: 1px;
+    }
+
+    .contribution-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .contribution-body {
+      font-size: 14px;
+      color: #555;
+      line-height: 1.85;
+      padding-left: 34px;
+    }
+
+    /* ══════════════════════════════════════════════
+       产出成果：大数字横向并排
+
+       三列等宽，数字之间用 border-right 画竖线分隔。
+       顶部的细横线（border-top）在 .outputs-grid 上设置，
+       作为区域起始标记。
+    ══════════════════════════════════════════════ */
+    .outputs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid #d0d0d0;
+      padding-top: 32px;
+    }
+
+    .output-item {
+      padding: 0 32px 0 0;
+      border-right: 1px solid #e2e2e2;
+      margin-right: 32px;
+    }
+
+    /* 末列去掉右边线和右边距 */
+    .output-item:last-child {
+      border-right: none;
+      padding-right: 0;
+      margin-right: 0;
+    }
+
+    /* 大数字 */
+    .output-number {
+      font-size: 34px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      color: #111;
+      line-height: 1;
+      margin-bottom: 10px;
+      letter-spacing: -1px;
+    }
+
+    /* 说明文字 */
+    .output-desc {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* ── 页脚 ── */
+    footer {
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid #e0e0e0;
+      text-align: center;
+      font-size: 11px;
+      color: #bbb;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    /* ── 手机端响应式 ── */
+    @media (max-width: 600px) {
+      .container { padding: 36px 20px 60px; }
+      .project-title { font-size: 20px; }
+
+      /* 手机上三列改为纵列，竖线改为横线 */
+      .outputs-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .output-item {
+        border-right: none;
+        border-bottom: 1px solid #e2e2e2;
+        padding: 0 0 28px 0;
+        margin-right: 0;
+      }
+      .output-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <a class="back-link" href="index.html">← 返回首页</a>
+
+    <!-- ══ 标题区 ══ -->
+    <div class="page-header">
+      <p class="company-label">深圳兰迪律师事务所</p>
+      <h1 class="project-title">涉外贸易纠纷案件支持</h1>
+      <div class="meta-row">
+        <span>律师助理 · 涉外贸易方向</span>
+        <span>2024.12 — 2025.3</span>
+      </div>
+    </div>
+
+    <!-- ══ 项目背景 ══ -->
+    <section>
+      <h2 class="section-title">Project Background</h2>
+      <p class="background-text">
+        在涉外贸易类案件中协助律师进行类案检索、证据链梳理与商机报告撰写，
+        覆盖案前分析、谈判准备与律师函起草等环节，核心工作是为涉外纠纷处理
+        提供扎实的法律检索支持与证据支撑。
+      </p>
+    </section>
+
+    <!-- ══ 产出成果 ══ -->
+    <section>
+      <h2 class="section-title">Outputs</h2>
+
+      <div class="outputs-grid">
+
+        <div class="output-item">
+          <div class="output-number">7<span style="font-size:22px;letter-spacing:0">+</span></div>
+          <div class="output-desc">涉外贸易类案<br>检索报告</div>
+        </div>
+
+        <div class="output-item">
+          <div class="output-number">300<span style="font-size:22px;letter-spacing:0">+</span></div>
+          <div class="output-desc">份证据材料<br>整理归档</div>
+        </div>
+
+        <div class="output-item">
+          <div class="output-number">3</div>
+          <div class="output-desc">起案件证据<br>目录构建</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ 我的贡献 ══ -->
+    <section>
+      <h2 class="section-title">Contributions</h2>
+
+      <div class="contribution">
+        <div class="contribution-header">
+          <span class="contrib-num">1</span>
+          <span class="contribution-title">涉外类案检索与风险分析</span>
+        </div>
+        <p class="contribution-body">
+          针对涉外贸易纠纷进行法律检索与风险评估，提炼权利主张结构与责任认定逻辑，为律师制定案件策略提供参考依据。对合同权利义务条款判断更加敏锐，准确识别出责任边界与潜在风险点，并在四份合同中得到采纳。
+        </p>
+      </div>
+
+      <div class="contribution">
+        <div class="contribution-header">
+          <span class="contrib-num">2</span>
+          <span class="contribution-title">证据链梳理与举证风险识别</span>
+        </div>
+        <p class="contribution-body">
+          梳理 300 余份证据材料，构建三起案件的证据目录与证据链结构，识别举证薄弱环节，辅助律师制定举证策略。
+        </p>
+      </div>
+
+      <div class="contribution">
+        <div class="contribution-header">
+          <span class="contrib-num">3</span>
+          <span class="contribution-title">商机报告与律师函写作标准化</span>
+        </div>
+        <p class="contribution-body">
+          起草三份律师函过程中，逐步提炼出标准化的写作框架与逻辑结构，形成可复用的 SOP，提升后续同类英文文书的起草效率。
+        </p>
+      </div>
+
+      <div class="contribution">
+        <div class="contribution-header">
+          <span class="contrib-num">4</span>
+          <span class="contribution-title">涉外谈判实战参与</span>
+        </div>
+        <p class="contribution-body">
+          协助完成涉外贸易谈判的准备工作，并参与一次完整的涉外谈判全程，熟练运用涉外法律检索工具支持谈判中的即时判断与论证。
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Wang Ruohan &nbsp;·&nbsp; Landi Law Firm · 2024–2025</p>
+    </footer>
+
+  </div>
+</body>
+</html>

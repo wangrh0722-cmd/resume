@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>王若涵 · 中国平安 项目详情</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #f5f5f3;
+      color: #1a1a1a;
+      font-family: 'Noto Serif SC', serif;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 40px 80px;
+    }
+
+    /* ── 返回链接 ── */
+    .back-link {
+      display: inline-block;
+      font-size: 12px;
+      color: #888;
+      text-decoration: none;
+      letter-spacing: 1px;
+      font-family: 'Inter', sans-serif;
+      margin-bottom: 48px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: #1a1a1a; }
+
+    /* ── 页面标题区 ── */
+    .page-header {
+      border-bottom: 1px solid #d0d0d0;
+      padding-bottom: 36px;
+      margin-bottom: 48px;
+    }
+
+    .company-label {
+      font-size: 11px;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 12px;
+    }
+
+    .project-title {
+      font-size: 26px;
+      font-weight: 600;
+      color: #111;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 24px;
+      font-size: 13px;
+      color: #666;
+      font-family: 'Inter', sans-serif;
+    }
+    .meta-row span::before { content: '·'; margin-right: 6px; color: #bbb; }
+
+    /* ── 板块通用 ── */
+    section { margin-bottom: 52px; }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 28px;
+      border-left: 2px solid #999;
+      padding-left: 10px;
+    }
+
+    /* ── 项目背景 ── */
+    .background-text {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.9;
+      padding: 20px 24px;
+      border-left: 3px solid #e0e0e0;
+      background-color: #fafaf8;
+    }
+
+    /* ══════════════════════════════════════════════
+       时间轴（水平流程图）
+
+       结构：三个节点用 grid 等宽分列。
+       连接线用"半段线"拼接：每个节点内有左半线+圆点+右半线，
+       首节点左半线不可见，末节点右半线不可见，
+       拼接后视觉上是一条完整横线穿过所有节点。
+    ══════════════════════════════════════════════ */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .tl-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 阶段标签（诉前 / 诉中 / 诉后）居中显示在圆点上方 */
+    .tl-phase {
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      color: #555;
+      font-family: 'Inter', sans-serif;
+      margin-bottom: 10px;
+    }
+
+    /* 圆点 + 连接线所在行 */
+    .tl-dot-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    /* 半段横线：flex: 1 让它填满圆点两侧的剩余空间 */
+    .tl-line {
+      flex: 1;
+      height: 1px;
+      background: #c4c4c4;
+    }
+
+    /* ghost：占位但透明，用于首节点左侧和末节点右侧 */
+    .tl-line.ghost {
+      visibility: hidden;
+    }
+
+    /* 站点圆圈 */
+    .tl-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid #2a2a2a;
+      background: #f5f5f3;   /* 和页面背景色一致，遮住线的交叉部分 */
+      flex-shrink: 0;
+    }
+
+    /* 内容区，左右留内边距避免贴边 */
+    .tl-body {
+      padding: 0 10px;
+    }
+
+    .tl-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a1a;
+      text-align: center;
+      margin-bottom: 8px;
+      line-height: 1.5;
+    }
+
+    .tl-desc {
+      font-size: 13px;
+      color: #555;
+      line-height: 1.75;
+    }
+
+    /* 成果数据标签 */
+    .tl-result {
+      display: block;
+      margin-top: 10px;
+      font-size: 12px;
+      font-family: 'Inter', sans-serif;
+      color: #1a1a1a;
+      padding-top: 8px;
+      border-top: 1px solid #ddd;
+    }
+
+
+    /* ══════════════════════════════════════════════
+       进度条动画
+
+       两个 @keyframes（关键帧）：
+       · fill-bar   — 控制进度条宽度从 0 增长到 --target（CSS 变量）
+       · fade-up    — 数字从透明+下移 → 不透明+归位
+
+       animation-fill-mode: forwards
+       → 动画结束后"停在最后一帧"，否则会跳回初始状态（宽度 0）
+
+       cubic-bezier(0.16, 1, 0.3, 1)
+       → 自定义缓动曲线：快速启动，末尾减速，比 ease-out 更有弹性感
+    ══════════════════════════════════════════════ */
+    @keyframes fill-bar {
+      from { width: 0%; }
+      to   { width: var(--target); }
+    }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .metrics-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    /* 指标头：标签（左）+ 数字（右） */
+    .metric-bar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .metric-bar-label {
+      font-size: 14px;
+      color: #444;
+    }
+
+    /* 数字：初始 opacity:0，由 fade-up 动画带出
+       animation-delay 通过内联 style 设置，让三个数字错开出现 */
+    .metric-bar-number {
+      font-size: 28px;
+      font-weight: 600;
+      font-family: 'Inter', sans-serif;
+      color: #111;
+      line-height: 1;
+      letter-spacing: -0.5px;
+      opacity: 0;
+      /* animation-play-state: paused → 动画存在但暂停在第一帧（opacity:0）
+         等 JS 检测到区块进入视口后，加上 .in-view class 才改为 running */
+      animation: fade-up 0.8s ease-out forwards;
+      animation-play-state: paused;
+    }
+
+    /* 轨道：浅灰色背景，overflow:hidden 让填充条不超出圆角 */
+    .metric-bar-track {
+      height: 2px;
+      background: #e2e2e2;
+      border-radius: 1px;
+      overflow: hidden;
+    }
+
+    /* 填充条：默认暂停，进入视口后启动 */
+    .metric-bar-fill {
+      height: 100%;
+      background: #1a1a1a;
+      width: 0;
+      border-radius: 1px;
+      animation: fill-bar 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation-play-state: paused;
+    }
+
+    /* .metrics-list 获得 .in-view class 后，
+       它内部的 fill 和 number 全部切换为 running，动画正式启动 */
+    .metrics-list.in-view .metric-bar-fill,
+    .metrics-list.in-view .metric-bar-number {
+      animation-play-state: running;
+    }
+
+    /* ══════════════════════════════════════════════
+       案例卡片
+
+       position: relative 让 .case-card 成为子元素的定位参照，
+       这样引号（::before）才能用 absolute 定位贴到左上角。
+
+       引号用 CSS 伪元素 ::before 生成，不写在 HTML 里——
+       这类纯装饰性内容放在 CSS 里更干净，HTML 只管内容。
+    ══════════════════════════════════════════════ */
+    .case-card {
+      position: relative;
+      background-color: #f0efed;
+      border-left: 3px solid #2a2a2a;
+      padding: 32px 28px 28px 36px;
+    }
+
+    /* 左上角大引号：content 写入 Unicode 左双引号 \201C */
+    .case-card::before {
+      content: '\201C';
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      font-size: 36px;
+      line-height: 1;
+      color: #aaa;
+      font-family: Georgia, serif;   /* 衬线字体的引号更有质感 */
+    }
+
+    .case-card p {
+      font-size: 14px;
+      color: #444;
+      line-height: 1.9;
+      margin-bottom: 16px;
+    }
+
+    .case-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* 段落之间加分隔线，区分"发现问题"和"提出方案"两段 */
+    .case-card .case-divider {
+      border: none;
+      border-top: 1px solid #d8d8d8;
+      margin: 20px 0;
+    }
+
+    /* ── 案件类型标签云 ── */
+    .case-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .case-tag {
+      font-size: 11px;
+      color: #555;
+      background: #e8e8e6;
+      padding: 3px 10px;
+      border-radius: 20px;        /* 大圆角 = 胶囊形 */
+      font-family: 'Inter', 'Noto Serif SC', sans-serif;
+      white-space: nowrap;
+    }
+
+    /* ══════════════════════════════════════════════
+       流程图
+
+       整体用 flex 横排。四个节点（.flow-node）等宽，
+       节点之间插入箭头（.flow-arrow）。
+
+       箭头用两个伪元素拼成：
+         ::before → 横线（flex:1 撑满空间）
+         ::after  → 三角箭头（CSS border trick：
+                    只设左边框，上下边框透明，形成向右的三角）
+    ══════════════════════════════════════════════ */
+    .flowchart {
+      display: flex;
+      align-items: center;
+      margin-bottom: 40px;
+      padding: 28px 20px;
+      background: #fafaf8;
+      border: 1px solid #e8e8e8;
+      overflow-x: auto;          /* 手机上内容太宽时可横向滚动 */
+    }
+
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    /* 普通节点框：线框 + 浅背景 */
+    .flow-box {
+      border: 1.5px solid #c8c8c8;
+      border-radius: 4px;
+      padding: 9px 16px;
+      font-size: 13px;
+      color: #555;
+      white-space: nowrap;
+      font-family: 'Inter', 'Noto Serif SC', sans-serif;
+      background: #fff;
+    }
+
+    /* 强调节点框：深色背景 + 白色文字 + 加粗边框 */
+    .flow-box--highlight {
+      background: #1a1a1a;
+      border-color: #1a1a1a;
+      color: #fff;
+      font-weight: 500;
+      padding: 11px 20px;        /* 比普通框略大，增强视觉重量 */
+      font-size: 13px;
+    }
+
+    /* 强调框下方的"我的角色"小标签 */
+    .flow-role {
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      color: #888;
+      font-family: 'Inter', sans-serif;
+      text-transform: uppercase;
+    }
+
+    /* 箭头：line + head 两段拼成 */
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      width: 36px;
+      margin: 0 4px;
+      /* padding-bottom 补偿强调框比普通框高，让箭头视觉上居中 */
+      padding-bottom: 22px;
+    }
+
+    /* 横线部分 */
+    .flow-arrow::before {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #c0c0c0;
+    }
+
+    /* 三角箭头：border trick
+       宽度为 0，只靠 border 成形：
+       左边框（border-left）是实色 → 形成三角的"体"
+       上下边框透明 → 形成三角的"斜边" */
+    .flow-arrow::after {
+      content: '';
+      width: 0;
+      height: 0;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      border-left: 6px solid #c0c0c0;
+    }
+
+    /* ── 页脚 ── */
+    footer {
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid #e0e0e0;
+      text-align: center;
+      font-size: 11px;
+      color: #bbb;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    /* ── 手机端响应式 ── */
+    @media (max-width: 600px) {
+      .container { padding: 36px 20px 60px; }
+      .project-title { font-size: 20px; }
+
+      /* 水平时间轴 → 垂直列表 */
+      .timeline { grid-template-columns: 1fr; }
+
+      /* 圆点行改为竖向：用左侧细线模拟垂直轨道 */
+      .tl-dot-row {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 0;
+      }
+      .tl-line {
+        width: 1px;
+        height: 16px;
+        flex: none;
+      }
+      .tl-phase { text-align: left; margin-bottom: 6px; }
+
+      /* 内容向右缩进，左侧对齐圆点 */
+      .tl-body {
+        padding: 8px 0 28px 26px;
+        border-left: 1px solid #d4d4d4;
+        margin-left: 6px;
+        margin-top: -4px;
+      }
+      .tl-title { text-align: left; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <a class="back-link" href="index.html">← 返回首页</a>
+
+    <!-- ══ 页面标题区 ══ -->
+    <div class="page-header">
+      <p class="company-label">中国平安财产保险股份有限公司</p>
+      <h1 class="project-title">诉讼追偿能力建设之 AI 指引模型</h1>
+      <div class="meta-row">
+        <span>产险总部理赔运营中心 法律合规部 · 诉讼追偿方向</span>
+        <span>2025.3 — 2025.6</span>
+      </div>
+    </div>
+
+    <!-- ══ 项目背景 ══ -->
+    <section>
+      <h2 class="section-title">Project Background</h2>
+      <p class="background-text">
+        在公司理赔系统中嵌入 AI 辅助功能，当案件涉及追偿环节时，自动提示提高追偿成功率的方法——
+        包括如何固定证据更容易被法院认定有效，以及该地区哪位律师的代理胜诉率更高，
+        帮助一线人员在案件早期做出更优决策。
+      </p>
+    </section>
+
+    <!-- ══ 我的贡献（横向时间轴）══ -->
+    <section>
+      <h2 class="section-title">Contributions</h2>
+
+      <!-- ── 角色定位流程图 ── -->
+      <div class="flowchart">
+
+        <div class="flow-node">
+          <div class="flow-box">案件输入</div>
+        </div>
+
+        <div class="flow-arrow"></div>
+
+        <div class="flow-node">
+          <div class="flow-box">AI 初步判断</div>
+        </div>
+
+        <div class="flow-arrow"></div>
+
+        <!-- 强调节点：深色背景 + 我的角色标签 -->
+        <div class="flow-node">
+          <div class="flow-box flow-box--highlight">法律校验</div>
+          <span class="flow-role">我的角色</span>
+        </div>
+
+        <div class="flow-arrow"></div>
+
+        <div class="flow-node">
+          <div class="flow-box">规则输出</div>
+        </div>
+
+      </div>
+
+      <div class="timeline">
+
+        <!-- 节点一：诉前 -->
+        <div class="tl-item">
+          <div class="tl-phase">诉&ensp;前</div>
+          <div class="tl-dot-row">
+            <div class="tl-line ghost"></div><!-- 首节点左侧不可见 -->
+            <div class="tl-dot"></div>
+            <div class="tl-line"></div>
+          </div>
+          <div class="tl-body">
+            <h3 class="tl-title">标准化追偿路径</h3>
+            <p class="tl-desc">拆解 15 个典型案例，梳理「固证—追偿—诉讼—执行」全流程标准动作，形成可复制追偿指引，推动多地团队落地使用。</p>
+          </div>
+        </div>
+
+        <!-- 节点二：诉中 -->
+        <div class="tl-item">
+          <div class="tl-phase">诉&ensp;中</div>
+          <div class="tl-dot-row">
+            <div class="tl-line"></div>
+            <div class="tl-dot"></div>
+            <div class="tl-line"></div>
+          </div>
+          <div class="tl-body">
+            <h3 class="tl-title">法律校验，提升模型准确率</h3>
+            <p class="tl-desc">浏览 200+ 件案件，对 AI 识别的案件要素进行法律逻辑校验与修正，补充判断条件、优化触发规则。</p>
+            <div class="case-tags">
+              <span class="case-tag">交通事故类</span>
+              <span class="case-tag">合同纠纷类</span>
+              <span class="case-tag">人身损害类</span>
+              <span class="case-tag">财产损失类</span>
+              <span class="case-tag">第三方责任类</span>
+            </div>
+            <span class="tl-result">模型识别准确率提升 80%</span>
+          </div>
+        </div>
+
+        <!-- 节点三：诉后 -->
+        <div class="tl-item">
+          <div class="tl-phase">诉&ensp;后</div>
+          <div class="tl-dot-row">
+            <div class="tl-line"></div>
+            <div class="tl-dot"></div>
+            <div class="tl-line ghost"></div><!-- 末节点右侧不可见 -->
+          </div>
+          <div class="tl-body">
+            <h3 class="tl-title">诉讼预警，优化决策</h3>
+            <p class="tl-desc">总结败诉与执行困难的共性因素，建立律师推荐与诉果预判逻辑，帮助一线提前识别风险案件。</p>
+            <span class="tl-result">新发诉讼率↓15%&emsp;胜诉率↑3%</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ 案例片段 ══ -->
+    <section>
+      <h2 class="section-title">A Concrete Case</h2>
+
+      <div class="case-card">
+        <p>在校验过程中，我发现模型对部分案件的追偿路径判断存在普遍逻辑缺口：当第三方责任人（个人或企业）名下可执行资产明显不足时，模型仍按默认逻辑直接向责任人主张追偿，导致这类案件追偿成功率偏低、执行周期拉长。</p>
+
+        <hr class="case-divider">
+
+        <p>我提出问题后，通过梳理大量类案规律，提出补充规则：当第三方资产不足以覆盖赔偿金额时，应优先核查其是否投保相应责任险，转向其保险公司提起代位追偿，用尽保险追偿额度后再视情况向责任人主张差额部分。</p>
+
+        <p>这条规则被采纳并嵌入模型判断逻辑后，相关类型案件的追偿路径选择更精准，减少了无效追偿带来的时间成本。</p>
+      </div>
+    </section>
+
+    <!-- ══ 关键数据（进度条）══ -->
+    <section>
+      <h2 class="section-title">Key Metrics</h2>
+
+      <div class="metrics-list">
+
+        <!-- style 属性传入两个值：
+             --target  → CSS 变量，fill-bar 动画的目标宽度
+             animation-delay → 这条进度条延迟多久开始填充 -->
+        <div class="metric-bar">
+          <div class="metric-bar-header">
+            <span class="metric-bar-label">模型识别准确率提升</span>
+            <span class="metric-bar-number" style="animation-delay: 0.1s">80%</span>
+          </div>
+          <div class="metric-bar-track">
+            <div class="metric-bar-fill" style="--target: 80%; animation-delay: 0.1s"></div>
+          </div>
+        </div>
+
+        <div class="metric-bar">
+          <div class="metric-bar-header">
+            <span class="metric-bar-label">新发诉讼率下降</span>
+            <span class="metric-bar-number" style="animation-delay: 0.45s">15%</span>
+          </div>
+          <div class="metric-bar-track">
+            <div class="metric-bar-fill" style="--target: 15%; animation-delay: 0.45s"></div>
+          </div>
+        </div>
+
+        <div class="metric-bar">
+          <div class="metric-bar-header">
+            <span class="metric-bar-label">胜诉率提升</span>
+            <span class="metric-bar-number" style="animation-delay: 0.8s">3%</span>
+          </div>
+          <div class="metric-bar-track">
+            <div class="metric-bar-fill" style="--target: 3%; animation-delay: 0.8s"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <p>Wang Ruohan &nbsp;·&nbsp; China Ping An · 2025</p>
+    </footer>
+
+  </div>
+  <script>
+    // IntersectionObserver：浏览器提供的 API，用来"监听某个元素是否进入了视口"
+    // 比 scroll 事件更高效——浏览器自己判断，不需要每次滚动都计算位置
+
+    const metricsList = document.querySelector('.metrics-list');
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            // 元素进入视口：加上 in-view class，CSS 里的动画就从 paused 变 running
+            entry.target.classList.add('in-view');
+            // 触发一次后停止监听，避免每次滚过去都重新播放
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.3 }
+      // threshold: 0.3 → 元素有 30% 面积进入视口时才触发
+      // 设 0 是刚露出一个像素就触发，设 1 是完全进入才触发
+    );
+
+    observer.observe(metricsList);
+  </script>
+</body>
+</html>

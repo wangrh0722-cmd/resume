@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<!--
+  ============================================================
+  【HEAD 区域】
+  浏览器读取但不显示给用户的"配置区"。
+  - <meta charset> 告诉浏览器用 UTF-8 编码，中文才能正常显示
+  - <meta viewport> 让网页在手机上也能正常缩放
+  - <title> 是浏览器标签页上显示的文字
+  - <link> 引入外部 CSS 字体（Google Fonts，这里用 Noto Serif SC 衬线字体，更有法律质感）
+  - <style> 里面写的是 CSS，控制所有元素的"外观"
+  ============================================================
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>王若涵 · 个人简历</title>
+
+  <!-- Google Fonts：引入两种字体
+       - Noto Serif SC：正文衬线字体，专业感强
+       - Inter：英文无衬线字体，数字/英文更清晰 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       【CSS 基础重置】
+       浏览器默认给很多元素加了 margin（外间距）和 padding（内间距），
+       这里全部归零，让我们从干净的状态开始控制样式。
+       * 是"通配符"，意思是"选中页面上所有元素"。
+       box-sizing: border-box 让宽度计算更直觉——
+       设置宽度 200px，内边距不会让它变成 220px。
+    ============================================================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ============================================================
+       【body：整个页面的基础样式】
+       body 是网页的"身体"，所有可见内容都在里面。
+       - background-color: 页面背景色（接近白的浅灰，不刺眼）
+       - color: 默认文字颜色
+       - font-family: 字体优先级列表，从左到右依次尝试
+       - line-height: 行高（1.8 = 字体大小的 1.8 倍），影响阅读舒适度
+    ============================================================ */
+    body {
+      background-color: #f5f5f3;
+      color: #1a1a1a;
+      font-family: 'Noto Serif SC', 'Noto Sans SC', serif;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    /* ============================================================
+       【页面容器：控制内容宽度和居中】
+       .container 是我们自定义的 class（类），用来包住所有内容。
+       - max-width: 内容最宽 780px，超过这个宽度就不再扩展
+       - margin: 0 auto → 上下 0，左右 auto = 自动居中
+       - padding: 上下 60px，左右 40px，让内容不贴边
+    ============================================================ */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 40px;
+    }
+
+    /* ============================================================
+       【HEADER：顶部个人信息区】
+       这是名片式的头部，包含姓名 + 联系方式。
+       - border-bottom: 下方画一条 1px 的浅灰线，作为视觉分隔
+       - padding-bottom: 线和内容之间留出 40px 的空间
+       - margin-bottom: 线和下方内容之间再留 40px
+    ============================================================ */
+    header {
+      border-bottom: 1px solid #d0d0d0;
+      padding-bottom: 40px;
+      margin-bottom: 40px;
+    }
+
+    /* 姓名：最大、最重要的文字 */
+    .name {
+      font-size: 36px;
+      font-weight: 600;
+      letter-spacing: 4px;   /* letter-spacing：字间距，让中文名更舒展 */
+      color: #111;
+      margin-bottom: 12px;
+    }
+
+    /* 职业定位标签：姓名下方的一行小字 */
+    .tagline {
+      font-size: 13px;
+      font-weight: 300;
+      color: #666;
+      letter-spacing: 2px;
+      text-transform: uppercase;   /* 英文自动转大写 */
+      margin-bottom: 20px;
+    }
+
+    /* 联系方式：使用 flexbox 让三个信息水平排列 */
+    .contact {
+      display: flex;           /* 开启弹性布局，子元素默认横排 */
+      flex-wrap: wrap;         /* 屏幕太窄时自动换行 */
+      gap: 8px 24px;           /* 行间距 8px，列间距 24px */
+      font-size: 13px;
+      color: #444;
+      font-family: 'Inter', sans-serif;   /* 联系方式用英文字体更清晰 */
+    }
+
+    /* 联系方式前的小圆点装饰 */
+    .contact span::before {
+      content: '·';    /* CSS 生成的内容，不在 HTML 里写 */
+      margin-right: 6px;
+      color: #999;
+    }
+
+    /* ============================================================
+       【SECTION：每个内容板块（教育/工作/技能）的通用样式】
+       我们用 <section> 标签包住每个大板块，
+       这里写的样式会作用于所有 section。
+    ============================================================ */
+    section {
+      margin-bottom: 40px;
+    }
+
+    /* 板块标题（"教育背景" "工作经历" 等） */
+    .section-title {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #999;
+      margin-bottom: 20px;
+
+      /* 标题左侧加一条竖线，作为视觉锚点 */
+      border-left: 2px solid #999;
+      padding-left: 10px;
+    }
+
+    /* ============================================================
+       【条目：每条教育经历 / 工作经历的容器】
+       - margin-bottom: 条目之间留出间距
+       - padding-bottom: 内容和分隔线之间的空间
+       - border-bottom: 条目之间的细分隔线（最后一个条目不显示，用 :last-child 控制）
+    ============================================================ */
+    .entry {
+      margin-bottom: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #e8e8e8;
+    }
+
+    /* :last-child 选中同类中最后一个元素，去掉它的下边线 */
+    .entry:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    /* 条目头部：机构名称 + 时间，用 flexbox 让它们分列在左右两端 */
+    .entry-header {
+      display: flex;
+      justify-content: space-between;   /* 两端对齐 */
+      align-items: baseline;            /* 文字基线对齐（处理字号不同的情况）*/
+      margin-bottom: 4px;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    /* 机构/学校名称 */
+    .entry-org {
+      font-size: 15px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .entry-link {
+      text-decoration: none;
+      color: inherit;
+      border-bottom: 1px solid #ccc;
+      transition: border-color 0.2s;
+    }
+
+    .entry-link:hover {
+      border-bottom-color: #1a1a1a;
+    }
+
+    /* 时间段（右侧） */
+    .entry-date {
+      font-size: 12px;
+      color: #888;
+      font-family: 'Inter', sans-serif;
+      white-space: nowrap;    /* 日期不换行 */
+    }
+
+    /* 职位/学位：机构名下一行 */
+    .entry-role {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 8px;
+    }
+
+    /* 内容描述：用 <ul> 无序列表来写工作职责 */
+    .entry-desc {
+      list-style: none;    /* 去掉默认的实心圆点 */
+      font-size: 14px;
+      color: #444;
+    }
+
+    /* 每条描述前加自定义的破折号 */
+    .entry-desc li::before {
+      content: '—  ';
+      color: #bbb;
+    }
+
+    .entry-desc li {
+      margin-bottom: 4px;
+    }
+
+    /* 副文字：课程/备注等较小的辅助信息 */
+    .entry-sub {
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 6px;
+    }
+
+    /* 标签：用于展示课程关键词，视觉上更紧凑 */
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .tag {
+      font-size: 11px;
+      color: #666;
+      border: 1px solid #d8d8d8;
+      padding: 2px 8px;
+      border-radius: 2px;      /* 轻微圆角 */
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* ============================================================
+       【技能区：用表格式布局展示四类技能】
+       display: grid 是另一种布局方式（网格布局），
+       grid-template-columns 定义列的分配：
+       160px 固定列（技能类别标签）+ 1fr 弹性列（技能内容）
+    ============================================================ */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 12px 0;             /* 只有行间距 12px，无列间距 */
+    }
+
+    .skill-label {
+      font-size: 12px;
+      color: #888;
+      padding-top: 2px;
+      letter-spacing: 0.5px;
+    }
+
+    .skill-value {
+      font-size: 14px;
+      color: #333;
+    }
+
+    /* ============================================================
+       【FOOTER：页脚】
+       简洁的页脚，只放一行版权/更新日期信息。
+    ============================================================ */
+    footer {
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid #e0e0e0;
+      text-align: center;
+      font-size: 11px;
+      color: #bbb;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    /* ============================================================
+       【响应式：屏幕变小时调整样式】
+       @media query 是"媒体查询"——当屏幕宽度 ≤ 600px（手机），
+       里面的样式会覆盖前面的设置。
+    ============================================================ */
+    @media (max-width: 600px) {
+      .container {
+        padding: 40px 24px;
+      }
+
+      .name {
+        font-size: 28px;
+      }
+
+      .entry-header {
+        flex-direction: column;    /* 机构名和时间上下排，不再左右排 */
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;    /* 手机上改为单列 */
+      }
+
+      .skill-label {
+        color: #555;
+        font-weight: 500;
+        margin-top: 8px;
+      }
+    }
+
+  </style>
+</head>
+
+<!--
+  ============================================================
+  【BODY 区域】
+  这里是用户真正能看到的所有内容。
+  HTML 标签描述"内容的语义"（这是标题、这是列表、这是段落），
+  CSS（上面的 <style>）控制它们长什么样。
+  ============================================================
+-->
+<body>
+
+  <div class="container">
+
+    <!-- ========== HEADER：个人名片 ========== -->
+    <header>
+      <h1 class="name">王若涵</h1>
+      <p class="tagline">Legal · Compliance · International Business</p>
+      <div class="contact">
+        <span>18180722487</span>
+        <span>wang_rhpg@126.com</span>
+        <span>上海</span>
+      </div>
+    </header>
+
+
+    <!-- ========== 教育背景 ========== -->
+    <section>
+      <h2 class="section-title">Education</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-org">新南威尔士大学（UNSW）</span>
+          <span class="entry-date">2025.9 — 2026.9</span>
+        </div>
+        <p class="entry-role">Master of Laws (LLM) · 在读</p>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-org">西南财经大学</span>
+          <span class="entry-date">2021.9 — 2025.7</span>
+        </div>
+        <p class="entry-role">法学 · 国际商务 双学位</p>
+        <p class="entry-sub">校级三好学生 · 进步奖学金 · 竞争法课程项目优秀案例</p>
+        <div class="tags">
+          <span class="tag">经济法</span>
+          <span class="tag">合同法</span>
+          <span class="tag">商法</span>
+          <span class="tag">物权法</span>
+          <span class="tag">知识产权法</span>
+          <span class="tag">国际商务</span>
+          <span class="tag">公司金融</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ========== 工作经历 ========== -->
+    <section>
+      <h2 class="section-title">Experience</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <a class="entry-org entry-link" href="ping-an.html">中国平安财产保险股份有限公司 →</a>
+          <span class="entry-date">2025.3 — 2025.6</span>
+        </div>
+        <p class="entry-role">产险总部理赔运营中心 法律合规部 · 诉讼追偿方向 · 深圳总公司</p>
+        <ul class="entry-desc">
+          <li>参与 AI 合规风险管理项目，推动模型识别准确率提升 80%</li>
+          <li>协助优化业务流程，新发诉讼率降低 15%，胜诉率提高 3%</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <a class="entry-org entry-link" href="landi.html">深圳兰迪律师事务所 →</a>
+          <span class="entry-date">2024.12 — 2025.3</span>
+        </div>
+        <p class="entry-role">律师助理</p>
+        <ul class="entry-desc">
+          <li>主导 3 起涉外贸易案件证据链梳理，整合 300+ 份英文证据材料</li>
+          <li>输出多份类案检索报告，支持案件策略制定</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <a class="entry-org entry-link" href="bangxinyang.html">上海邦信阳律师事务所 →</a>
+          <span class="entry-date">2024.6 — 2024.9</span>
+        </div>
+        <p class="entry-role">律师助理</p>
+        <ul class="entry-desc">
+          <li>参与合同起草与审查，撰写多份法律文书</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-org">佳木斯市人民法院</span>
+          <span class="entry-date">2022.1 — 2022.3</span>
+        </div>
+        <p class="entry-role">法官助理 · 实习组长</p>
+        <ul class="entry-desc">
+          <li>协助案件审查与法律文书撰写，担任实习组长</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ========== 专业技能 ========== -->
+    <section>
+      <h2 class="section-title">Skills</h2>
+
+      <div class="skills-grid">
+        <span class="skill-label">AI 工具</span>
+        <span class="skill-value">Claude Code · Claude · ChatGPT · AI 辅助编程，个人产能提升 30%+</span>
+
+        <span class="skill-label">语言</span>
+        <span class="skill-value">雅思 7.0（口语 7.5）· 英语六级</span>
+
+        <span class="skill-label">法律检索</span>
+        <span class="skill-value">威科先行 · 北大法宝 · LexisNexis</span>
+
+        <span class="skill-label">办公 / 编程</span>
+        <span class="skill-value">Python · Office · Stata</span>
+      </div>
+    </section>
+
+
+    <!-- ========== 页脚 ========== -->
+    <footer>
+      <p>Wang Ruohan &nbsp;·&nbsp; Updated June 2026</p>
+    </footer>
+
+  </div><!-- end .container -->
+
+</body>
+</html>
