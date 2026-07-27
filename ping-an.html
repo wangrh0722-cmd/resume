@@ -12,8 +12,8 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
     body {
-      background-color: #f5f5f3;
-      color: #1a1a1a;
+      background-color: #EEF1F6;
+      color: #14213D;
       font-family: 'Noto Serif SC', serif;
       line-height: 1.8;
       font-size: 15px;
@@ -29,18 +29,18 @@
     .back-link {
       display: inline-block;
       font-size: 12px;
-      color: #888;
+      color: #7C86A0;
       text-decoration: none;
       letter-spacing: 1px;
       font-family: 'Inter', sans-serif;
       margin-bottom: 48px;
       transition: color 0.2s;
     }
-    .back-link:hover { color: #1a1a1a; }
+    .back-link:hover { color: #14213D; }
 
     /* ── 页面标题区 ── */
     .page-header {
-      border-bottom: 1px solid #d0d0d0;
+      border-bottom: 1px solid #C7CEDD;
       padding-bottom: 36px;
       margin-bottom: 48px;
     }
@@ -50,14 +50,14 @@
       font-family: 'Inter', sans-serif;
       letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: #999;
+      color: #7C86A0;
       margin-bottom: 12px;
     }
 
     .project-title {
       font-size: 26px;
       font-weight: 600;
-      color: #111;
+      color: #14213D;
       line-height: 1.4;
       margin-bottom: 16px;
       letter-spacing: 1px;
@@ -68,10 +68,10 @@
       flex-wrap: wrap;
       gap: 6px 24px;
       font-size: 13px;
-      color: #666;
+      color: #55617D;
       font-family: 'Inter', sans-serif;
     }
-    .meta-row span::before { content: '·'; margin-right: 6px; color: #bbb; }
+    .meta-row span::before { content: '·'; margin-right: 6px; color: #7C86A0; }
 
     /* ── 板块通用 ── */
     section { margin-bottom: 52px; }
@@ -81,20 +81,20 @@
       font-weight: 400;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: #999;
+      color: #7C86A0;
       margin-bottom: 28px;
-      border-left: 2px solid #999;
+      border-left: 2px solid #7C86A0;
       padding-left: 10px;
     }
 
     /* ── 项目背景 ── */
     .background-text {
       font-size: 15px;
-      color: #333;
+      color: #2E3B5C;
       line-height: 1.9;
       padding: 20px 24px;
-      border-left: 3px solid #e0e0e0;
-      background-color: #fafaf8;
+      border-left: 3px solid #C7CEDD;
+      background-color: #FFFFFF;
     }
 
     /* ══════════════════════════════════════════════
@@ -120,7 +120,7 @@
       text-align: center;
       font-size: 11px;
       letter-spacing: 2.5px;
-      color: #555;
+      color: #55617D;
       font-family: 'Inter', sans-serif;
       margin-bottom: 10px;
     }
@@ -136,7 +136,7 @@
     .tl-line {
       flex: 1;
       height: 1px;
-      background: #c4c4c4;
+      background: #C7CEDD;
     }
 
     /* ghost：占位但透明，用于首节点左侧和末节点右侧 */
@@ -149,8 +149,8 @@
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      border: 1.5px solid #2a2a2a;
-      background: #f5f5f3;   /* 和页面背景色一致，遮住线的交叉部分 */
+      border: 1.5px solid #14213D;
+      background: #EEF1F6;   /* 和页面背景色一致，遮住线的交叉部分 */
       flex-shrink: 0;
     }
 
@@ -162,7 +162,7 @@
     .tl-title {
       font-size: 13px;
       font-weight: 600;
-      color: #1a1a1a;
+      color: #14213D;
       text-align: center;
       margin-bottom: 8px;
       line-height: 1.5;
@@ -170,7 +170,7 @@
 
     .tl-desc {
       font-size: 13px;
-      color: #555;
+      color: #55617D;
       line-height: 1.75;
     }
 
@@ -180,9 +180,9 @@
       margin-top: 10px;
       font-size: 12px;
       font-family: 'Inter', sans-serif;
-      color: #1a1a1a;
+      color: #14213D;
       padding-top: 8px;
-      border-top: 1px solid #ddd;
+      border-top: 1px solid #C7CEDD;
     }
 
 
@@ -225,7 +225,7 @@
 
     .metric-bar-label {
       font-size: 14px;
-      color: #444;
+      color: #2E3B5C;
     }
 
     /* 数字：初始 opacity:0，由 fade-up 动画带出
@@ -234,7 +234,7 @@
       font-size: 28px;
       font-weight: 600;
       font-family: 'Inter', sans-serif;
-      color: #111;
+      color: #14213D;
       line-height: 1;
       letter-spacing: -0.5px;
       opacity: 0;
@@ -247,7 +247,7 @@
     /* 轨道：浅灰色背景，overflow:hidden 让填充条不超出圆角 */
     .metric-bar-track {
       height: 2px;
-      background: #e2e2e2;
+      background: #C7CEDD;
       border-radius: 1px;
       overflow: hidden;
     }
@@ -255,7 +255,7 @@
     /* 填充条：默认暂停，进入视口后启动 */
     .metric-bar-fill {
       height: 100%;
-      background: #1a1a1a;
+      background: #14213D;
       width: 0;
       border-radius: 1px;
       animation: fill-bar 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -280,8 +280,8 @@
     ══════════════════════════════════════════════ */
     .case-card {
       position: relative;
-      background-color: #f0efed;
-      border-left: 3px solid #2a2a2a;
+      background-color: #FFFFFF;
+      border-left: 3px solid #14213D;
       padding: 32px 28px 28px 36px;
     }
 
@@ -293,13 +293,13 @@
       left: 14px;
       font-size: 36px;
       line-height: 1;
-      color: #aaa;
+      color: #7C86A0;
       font-family: Georgia, serif;   /* 衬线字体的引号更有质感 */
     }
 
     .case-card p {
       font-size: 14px;
-      color: #444;
+      color: #2E3B5C;
       line-height: 1.9;
       margin-bottom: 16px;
     }
@@ -311,7 +311,7 @@
     /* 段落之间加分隔线，区分"发现问题"和"提出方案"两段 */
     .case-card .case-divider {
       border: none;
-      border-top: 1px solid #d8d8d8;
+      border-top: 1px solid #C7CEDD;
       margin: 20px 0;
     }
 
@@ -325,8 +325,8 @@
 
     .case-tag {
       font-size: 11px;
-      color: #555;
-      background: #e8e8e6;
+      color: #55617D;
+      background: #E4E9F1;
       padding: 3px 10px;
       border-radius: 20px;        /* 大圆角 = 胶囊形 */
       font-family: 'Inter', 'Noto Serif SC', sans-serif;
@@ -349,8 +349,8 @@
       align-items: center;
       margin-bottom: 40px;
       padding: 28px 20px;
-      background: #fafaf8;
-      border: 1px solid #e8e8e8;
+      background: #E4E9F1;
+      border: 1px solid #C7CEDD;
       overflow-x: auto;          /* 手机上内容太宽时可横向滚动 */
     }
 
@@ -364,11 +364,11 @@
 
     /* 普通节点框：线框 + 浅背景 */
     .flow-box {
-      border: 1.5px solid #c8c8c8;
+      border: 1.5px solid #C7CEDD;
       border-radius: 4px;
       padding: 9px 16px;
       font-size: 13px;
-      color: #555;
+      color: #55617D;
       white-space: nowrap;
       font-family: 'Inter', 'Noto Serif SC', sans-serif;
       background: #fff;
@@ -376,8 +376,8 @@
 
     /* 强调节点框：深色背景 + 白色文字 + 加粗边框 */
     .flow-box--highlight {
-      background: #1a1a1a;
-      border-color: #1a1a1a;
+      background: #14213D;
+      border-color: #14213D;
       color: #fff;
       font-weight: 500;
       padding: 11px 20px;        /* 比普通框略大，增强视觉重量 */
@@ -388,7 +388,7 @@
     .flow-role {
       font-size: 10px;
       letter-spacing: 1.5px;
-      color: #888;
+      color: #7C86A0;
       font-family: 'Inter', sans-serif;
       text-transform: uppercase;
     }
@@ -409,7 +409,7 @@
       content: '';
       flex: 1;
       height: 1px;
-      background: #c0c0c0;
+      background: #C7CEDD;
     }
 
     /* 三角箭头：border trick
@@ -422,17 +422,17 @@
       height: 0;
       border-top: 4px solid transparent;
       border-bottom: 4px solid transparent;
-      border-left: 6px solid #c0c0c0;
+      border-left: 6px solid #C7CEDD;
     }
 
     /* ── 页脚 ── */
     footer {
       margin-top: 60px;
       padding-top: 24px;
-      border-top: 1px solid #e0e0e0;
+      border-top: 1px solid #C7CEDD;
       text-align: center;
       font-size: 11px;
-      color: #bbb;
+      color: #7C86A0;
       font-family: 'Inter', sans-serif;
       letter-spacing: 1px;
     }
@@ -461,7 +461,7 @@
       /* 内容向右缩进，左侧对齐圆点 */
       .tl-body {
         padding: 8px 0 28px 26px;
-        border-left: 1px solid #d4d4d4;
+        border-left: 1px solid #C7CEDD;
         margin-left: 6px;
         margin-top: -4px;
       }

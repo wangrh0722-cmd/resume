@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>王若涵 · AI 应用与独立项目</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #EEF1F6;
+      color: #14213D;
+      font-family: 'Noto Serif SC', serif;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 48px 40px 80px;
+    }
+
+    /* ── 返回链接 ── */
+    .back-link {
+      display: inline-block;
+      font-size: 12px;
+      color: #7C86A0;
+      text-decoration: none;
+      letter-spacing: 1px;
+      font-family: 'Inter', sans-serif;
+      margin-bottom: 48px;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: #14213D; }
+
+    /* ── 页面标题区 ── */
+    .page-header {
+      border-bottom: 1px solid #C7CEDD;
+      padding-bottom: 36px;
+      margin-bottom: 48px;
+    }
+
+    .company-label {
+      font-size: 11px;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #7C86A0;
+      margin-bottom: 12px;
+    }
+
+    .project-title {
+      font-size: 26px;
+      font-weight: 600;
+      color: #14213D;
+      line-height: 1.4;
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 24px;
+      font-size: 13px;
+      color: #55617D;
+      font-family: 'Inter', sans-serif;
+    }
+    .meta-row span::before { content: '·'; margin-right: 6px; color: #7C86A0; }
+
+    /* ── 板块通用 ── */
+    section { margin-bottom: 52px; }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #7C86A0;
+      margin-bottom: 28px;
+      border-left: 2px solid #7C86A0;
+      padding-left: 10px;
+    }
+
+    /* ══════════════════════════════════════════════
+       应用场景列表（带圆圈序号，风格同 landi.html Contributions）
+    ══════════════════════════════════════════════ */
+    .contribution {
+      padding-bottom: 28px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid #C7CEDD;
+    }
+    .contribution:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .contribution-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .contrib-num {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border: 1px solid #7C86A0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-family: 'Inter', sans-serif;
+      color: #7C86A0;
+      position: relative;
+      top: 1px;
+    }
+
+    .contribution-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #14213D;
+    }
+
+    .contribution-body {
+      font-size: 14px;
+      color: #55617D;
+      line-height: 1.85;
+      padding-left: 34px;
+    }
+
+    /* ══════════════════════════════════════════════
+       独立项目卡片
+    ══════════════════════════════════════════════ */
+    .project-card {
+      padding: 24px 28px;
+      border-left: 3px solid #C7CEDD;
+      background-color: #FFFFFF;
+      margin-bottom: 28px;
+    }
+    .project-card:last-child { margin-bottom: 0; }
+
+    .project-card-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #14213D;
+      margin-bottom: 4px;
+    }
+
+    .project-card-sub {
+      font-size: 12px;
+      color: #7C86A0;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.5px;
+      margin-bottom: 18px;
+    }
+
+    .field-row {
+      margin-bottom: 12px;
+    }
+    .field-row:last-child { margin-bottom: 0; }
+
+    .field-label {
+      font-size: 12px;
+      color: #7C86A0;
+      letter-spacing: 1px;
+      margin-bottom: 4px;
+    }
+
+    .field-value {
+      font-size: 14px;
+      color: #2E3B5C;
+      line-height: 1.85;
+    }
+
+    .field-value a {
+      color: #14213D;
+      border-bottom: 1px solid #C7CEDD;
+      text-decoration: none;
+      transition: border-color 0.2s;
+    }
+    .field-value a:hover { border-bottom-color: #14213D; }
+
+    /* ── 项目截图预览 ── */
+    .project-preview {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .project-preview img {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(20, 33, 61, 0.14);
+    }
+
+    .project-preview-caption {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #7C86A0;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── 卡片内小节 ── */
+    .subsection {
+      margin-top: 26px;
+      padding-top: 24px;
+      border-top: 1px solid #C7CEDD;
+    }
+
+    .subsection-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #14213D;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── 报告下载链接 ── */
+    .report-link {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 9px 18px;
+      font-size: 13px;
+      color: #14213D;
+      background-color: #EEF1F6;
+      border: 1px solid #C7CEDD;
+      border-radius: 4px;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+    .report-link:hover {
+      background-color: #E2E7F0;
+      border-color: #7C86A0;
+    }
+
+    /* ── 数据图表 ── */
+    .chart-figure {
+      margin: 22px auto 0;
+      text-align: center;
+    }
+
+    .chart-figure img {
+      display: block;
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      border: 1px solid #C7CEDD;
+      border-radius: 8px;
+      background-color: #FFFFFF;
+    }
+
+    /* ── 页脚 ── */
+    footer {
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid #C7CEDD;
+      text-align: center;
+      font-size: 11px;
+      color: #7C86A0;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 1px;
+    }
+
+    /* ── 手机端响应式 ── */
+    @media (max-width: 600px) {
+      .container { padding: 36px 20px 60px; }
+      .project-title { font-size: 20px; }
+      .project-card { padding: 20px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <a class="back-link" href="index.html">← 返回首页</a>
+
+    <!-- ══ 标题区 ══ -->
+    <div class="page-header">
+      <p class="company-label">AI Applications & Independent Projects</p>
+      <h1 class="project-title">AI 应用与独立项目</h1>
+      <div class="meta-row">
+        <span>AI 工具实际应用</span>
+        <span>独立产品开发</span>
+      </div>
+    </div>
+
+    <!-- ══ AI 工具实际应用场景 ══ -->
+    <section>
+      <h2 class="section-title">AI Tool Applications</h2>
+
+      <div class="contribution">
+        <div class="contribution-header">
+          <span class="contrib-num">1</span>
+          <span class="contribution-title">合同风险点检索提效</span>
+        </div>
+        <p class="contribution-body">
+          用 Claude 辅助合同风险点检索，原来需要 2 小时的类案检索缩短至 20 分钟。
+        </p>
+      </div>
+
+      <div class="contribution">
+        <div class="contribution-header">
+          <span class="contrib-num">2</span>
+          <span class="contribution-title">法律文书结构化拆解</span>
+        </div>
+        <p class="contribution-body">
+          用 Prompt Engineering 拆解法律文书结构，辅助起草律师函及谈判材料。
+        </p>
+      </div>
+
+      <div class="contribution">
+        <div class="contribution-header">
+          <span class="contrib-num">3</span>
+          <span class="contribution-title">英文证据材料结构化整理</span>
+        </div>
+        <p class="contribution-body">
+          用 AI 辅助整理 200+ 份英文证据材料，构建结构化分类目录。
+        </p>
+      </div>
+
+      <div class="contribution">
+        <div class="contribution-header">
+          <span class="contrib-num">4</span>
+          <span class="contribution-title">企业合规 AI 模型校验经验</span>
+        </div>
+        <p class="contribution-body">
+          具备 AI 模型测试与规则校验经验（中国平安 AI 合规模型项目），理解大模型在企业合规场景中的落地逻辑。
+        </p>
+      </div>
+    </section>
+
+    <!-- ══ AI 独立项目 ══ -->
+    <section>
+      <h2 class="section-title">Independent Projects</h2>
+
+      <div class="project-card">
+        <p class="project-card-title">项目一：个人简历网站</p>
+        <p class="project-card-sub">Personal Resume Website</p>
+
+        <div class="field-row">
+          <p class="field-label">背景</p>
+          <p class="field-value">求职过程中希望用在线链接替代传统 PDF 简历。</p>
+        </div>
+
+        <div class="field-row">
+          <p class="field-label">实现</p>
+          <p class="field-value">独立使用 Claude Code 辅助开发，完成本地搭建到 Netlify 部署全流程。</p>
+        </div>
+
+        <div class="field-row">
+          <p class="field-label">成果</p>
+          <p class="field-value">网站已上线 <a href="https://superb-paprenjak-81e5bd.netlify.app" target="_blank" rel="noopener">superb-paprenjak-81e5bd.netlify.app →</a></p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <p class="project-card-title">项目二：桌面日程管理工具</p>
+        <p class="project-card-sub">Desktop Task Scheduler</p>
+
+        <div class="field-row">
+          <p class="field-label">背景</p>
+          <p class="field-value">发现市面日程软件两个核心痛点：① 未完成任务次日自动消失导致遗漏；② 缺乏基于重要/紧急四象限（艾森豪威尔矩阵）的优先级排序。</p>
+        </div>
+
+        <div class="field-row">
+          <p class="field-label">实现</p>
+          <p class="field-value">自主分析痛点与功能需求，使用 Claude Code 辅助开发，独立完成产品设计与落地。</p>
+        </div>
+
+        <div class="field-row">
+          <p class="field-label">功能</p>
+          <p class="field-value">支持四象限分类输入、按优先级排序展示、未完成事项自动延续至次日。</p>
+        </div>
+
+        <div class="field-row">
+          <p class="field-label">成果</p>
+          <p class="field-value">日常实际使用，执行力与任务完成率明显提升。</p>
+        </div>
+
+        <div class="project-preview">
+          <img src="images/task-app-preview.png" alt="今日事项界面预览">
+          <p class="project-preview-caption">今日事项界面预览</p>
+        </div>
+
+        <!-- ── 数据复盘小节 ── -->
+        <div class="subsection">
+          <p class="subsection-title">数据复盘 · 用产品视角分析自己的产品</p>
+          <p class="field-value">在实际使用一段时间后，我以产品视角，从真实使用数据中截取代表性样本进行用户行为分析：通过对比各象限的完成率与任务处理时长，识别出「重要·不急」象限存在系统性拖延，以及用户「临界点批量清算」的行为模式；并据此推导出主动提醒、任务拆解等产品迭代方向，形成「发现痛点 → 设计产品 → 数据验证 → 迭代优化」的完整闭环。</p>
+
+          <a class="report-link"
+             href="files/task-manager-behavior-report.pdf"
+             download="任务管理工具-用户行为数据分析报告.pdf">↓&nbsp;&nbsp;下载完整分析报告（PDF · 4 页）</a>
+
+          <figure class="chart-figure">
+            <img src="images/chart1_completion.png" alt="各象限任务完成率">
+          </figure>
+
+          <figure class="chart-figure">
+            <img src="images/chart2_duration.png" alt="任务处理时长分布">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Wang Ruohan &nbsp;·&nbsp; AI Applications & Projects</p>
+    </footer>
+
+  </div>
+</body>
+</html>

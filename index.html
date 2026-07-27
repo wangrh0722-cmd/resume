@@ -47,8 +47,8 @@
        - line-height: 行高（1.8 = 字体大小的 1.8 倍），影响阅读舒适度
     ============================================================ */
     body {
-      background-color: #f5f5f3;
-      color: #1a1a1a;
+      background-color: #EEF1F6;
+      color: #14213D;
       font-family: 'Noto Serif SC', 'Noto Sans SC', serif;
       line-height: 1.8;
       font-size: 15px;
@@ -75,7 +75,7 @@
        - margin-bottom: 线和下方内容之间再留 40px
     ============================================================ */
     header {
-      border-bottom: 1px solid #d0d0d0;
+      border-bottom: 1px solid #C7CEDD;
       padding-bottom: 40px;
       margin-bottom: 40px;
     }
@@ -85,7 +85,7 @@
       font-size: 36px;
       font-weight: 600;
       letter-spacing: 4px;   /* letter-spacing：字间距，让中文名更舒展 */
-      color: #111;
+      color: #14213D;
       margin-bottom: 12px;
     }
 
@@ -93,7 +93,7 @@
     .tagline {
       font-size: 13px;
       font-weight: 300;
-      color: #666;
+      color: #55617D;
       letter-spacing: 2px;
       text-transform: uppercase;   /* 英文自动转大写 */
       margin-bottom: 20px;
@@ -105,7 +105,7 @@
       flex-wrap: wrap;         /* 屏幕太窄时自动换行 */
       gap: 8px 24px;           /* 行间距 8px，列间距 24px */
       font-size: 13px;
-      color: #444;
+      color: #2E3B5C;
       font-family: 'Inter', sans-serif;   /* 联系方式用英文字体更清晰 */
     }
 
@@ -113,7 +113,7 @@
     .contact span::before {
       content: '·';    /* CSS 生成的内容，不在 HTML 里写 */
       margin-right: 6px;
-      color: #999;
+      color: #7C86A0;
     }
 
     /* ============================================================
@@ -131,11 +131,11 @@
       font-weight: 400;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: #999;
+      color: #7C86A0;
       margin-bottom: 20px;
 
       /* 标题左侧加一条竖线，作为视觉锚点 */
-      border-left: 2px solid #999;
+      border-left: 2px solid #7C86A0;
       padding-left: 10px;
     }
 
@@ -148,7 +148,7 @@
     .entry {
       margin-bottom: 24px;
       padding-bottom: 24px;
-      border-bottom: 1px solid #e8e8e8;
+      border-bottom: 1px solid #C7CEDD;
     }
 
     /* :last-child 选中同类中最后一个元素，去掉它的下边线 */
@@ -171,24 +171,24 @@
     .entry-org {
       font-size: 15px;
       font-weight: 600;
-      color: #1a1a1a;
+      color: #14213D;
     }
 
     .entry-link {
       text-decoration: none;
       color: inherit;
-      border-bottom: 1px solid #ccc;
+      border-bottom: 1px solid #C7CEDD;
       transition: border-color 0.2s;
     }
 
     .entry-link:hover {
-      border-bottom-color: #1a1a1a;
+      border-bottom-color: #14213D;
     }
 
     /* 时间段（右侧） */
     .entry-date {
       font-size: 12px;
-      color: #888;
+      color: #7C86A0;
       font-family: 'Inter', sans-serif;
       white-space: nowrap;    /* 日期不换行 */
     }
@@ -196,7 +196,7 @@
     /* 职位/学位：机构名下一行 */
     .entry-role {
       font-size: 13px;
-      color: #555;
+      color: #55617D;
       margin-bottom: 8px;
     }
 
@@ -204,13 +204,13 @@
     .entry-desc {
       list-style: none;    /* 去掉默认的实心圆点 */
       font-size: 14px;
-      color: #444;
+      color: #2E3B5C;
     }
 
     /* 每条描述前加自定义的破折号 */
     .entry-desc li::before {
       content: '—  ';
-      color: #bbb;
+      color: #7C86A0;
     }
 
     .entry-desc li {
@@ -220,7 +220,7 @@
     /* 副文字：课程/备注等较小的辅助信息 */
     .entry-sub {
       font-size: 13px;
-      color: #777;
+      color: #7C86A0;
       margin-bottom: 6px;
     }
 
@@ -234,8 +234,8 @@
 
     .tag {
       font-size: 11px;
-      color: #666;
-      border: 1px solid #d8d8d8;
+      color: #55617D;
+      border: 1px solid #C7CEDD;
       padding: 2px 8px;
       border-radius: 2px;      /* 轻微圆角 */
       font-family: 'Inter', sans-serif;
@@ -255,14 +255,35 @@
 
     .skill-label {
       font-size: 12px;
-      color: #888;
+      color: #7C86A0;
       padding-top: 2px;
       letter-spacing: 0.5px;
     }
 
     .skill-value {
       font-size: 14px;
-      color: #333;
+      color: #2E3B5C;
+    }
+
+    /* AI 项目详情按钮：小型胶囊按钮，独占一行 */
+    .ai-link-btn {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 12px;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.5px;
+      color: #14213D;
+      border: 1px solid #7C86A0;
+      border-radius: 20px;
+      padding: 5px 14px;
+      text-decoration: none;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+
+    .ai-link-btn:hover {
+      background-color: #14213D;
+      border-color: #14213D;
+      color: #fff;
     }
 
     /* ============================================================
@@ -272,10 +293,10 @@
     footer {
       margin-top: 60px;
       padding-top: 24px;
-      border-top: 1px solid #e0e0e0;
+      border-top: 1px solid #C7CEDD;
       text-align: center;
       font-size: 11px;
-      color: #bbb;
+      color: #7C86A0;
       font-family: 'Inter', sans-serif;
       letter-spacing: 1px;
     }
@@ -303,7 +324,7 @@
       }
 
       .skill-label {
-        color: #555;
+        color: #55617D;
         font-weight: 500;
         margin-top: 8px;
       }
@@ -379,8 +400,8 @@
         </div>
         <p class="entry-role">产险总部理赔运营中心 法律合规部 · 诉讼追偿方向 · 深圳总公司</p>
         <ul class="entry-desc">
-          <li>参与 AI 合规风险管理项目，推动模型识别准确率提升 80%</li>
-          <li>协助优化业务流程，新发诉讼率降低 15%，胜诉率提高 3%</li>
+          <li>参与 AI 合规模型测试验证项目，推动模型识别准确率提升 80%</li>
+          <li>新发诉讼率下降 15%，胜诉率提高 3%</li>
         </ul>
       </div>
 
@@ -391,8 +412,8 @@
         </div>
         <p class="entry-role">律师助理</p>
         <ul class="entry-desc">
-          <li>主导 3 起涉外贸易案件证据链梳理，整合 300+ 份英文证据材料</li>
-          <li>输出多份类案检索报告，支持案件策略制定</li>
+          <li>主导 3 起涉外贸易案件证据链梳理，整合 300+ 份全英文证据材料</li>
+          <li>独立完成涉外商事谈判全程前期准备，输出 7+ 份类案检索报告</li>
         </ul>
       </div>
 
@@ -403,7 +424,8 @@
         </div>
         <p class="entry-role">律师助理</p>
         <ul class="entry-desc">
-          <li>参与合同起草与审查，撰写多份法律文书</li>
+          <li>参与合同起草与审查（租赁合同、OEM 代工合同等），重点审查违约责任条款及权利义务分配</li>
+          <li>撰写 5 份起诉状、2 份开庭申请、4 份情况反映信等法律文书，跟随律师参与起诉全流程</li>
         </ul>
       </div>
 
@@ -414,7 +436,36 @@
         </div>
         <p class="entry-role">法官助理 · 实习组长</p>
         <ul class="entry-desc">
-          <li>协助案件审查与法律文书撰写，担任实习组长</li>
+          <li>协助法官进行案件资料审查，协助开庭 6 起合同纠纷</li>
+          <li>协助撰写 15 份以上民事调解书、判决书及裁定书</li>
+          <li>作为实习组长负责与公证员、银行及多方部门对接，统筹信息核实与跨部门协调</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- ========== 校园经历 ========== -->
+    <section>
+      <h2 class="section-title">Campus</h2>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-org">西南财经大学 · 学生会组织部副部长</span>
+          <span class="entry-date">2021.9 — 2025.7</span>
+        </div>
+        <ul class="entry-desc">
+          <li>主导策划 2022 届及 2024 届毕业晚会，统筹多部门协作与现场执行，获评"优秀组织奖"</li>
+          <li>负责大型校园活动方案设计、进度跟进与资源协调，组织参与人数上达 500+</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <span class="entry-org">新南威尔士大学（UNSW）· 模拟法庭小组社团成员</span>
+          <span class="entry-date">2025.9 — 2026.9</span>
+        </div>
+        <ul class="entry-desc">
+          <li>根据新州案例提出原住民政策建议修改方向及策略，被成功采纳作为提案</li>
         </ul>
       </div>
     </section>
@@ -426,7 +477,11 @@
 
       <div class="skills-grid">
         <span class="skill-label">AI 工具</span>
-        <span class="skill-value">Claude Code · Claude · ChatGPT · AI 辅助编程，个人产能提升 30%+</span>
+        <span class="skill-value">
+          Claude Code · Claude · ChatGPT · AI 辅助编程 · 产能提升 30%+ · 企业合规AI模型校验
+          <br>
+          <a class="ai-link-btn" href="ai-projects.html" target="_blank">查看 AI 项目详情 →</a>
+        </span>
 
         <span class="skill-label">语言</span>
         <span class="skill-value">雅思 7.0（口语 7.5）· 英语六级</span>
